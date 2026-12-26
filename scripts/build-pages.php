@@ -12,19 +12,6 @@ $pages = [
     'technique' => 'technique.php',
 ];
 
-foreach ($pages as $output => $source) {
-    $command = escapeshellarg(PHP_BINARY) . ' '
-        . escapeshellarg(__FILE__) . ' '
-        . escapeshellarg($source) . ' '
-        . escapeshellarg($output);
-
-    passthru($command, $status);
-
-    if ($status !== 0) {
-        exit($status);
-    }
-}
-
 if (isset($argv[1], $argv[2])) {
     chdir($root);
     ob_start();
@@ -38,4 +25,18 @@ if (isset($argv[1], $argv[2])) {
     );
 
     file_put_contents($root . '/_site/' . $argv[2] . '.html', $html);
+    exit(0);
+}
+
+foreach ($pages as $output => $source) {
+    $command = escapeshellarg(PHP_BINARY) . ' '
+        . escapeshellarg(__FILE__) . ' '
+        . escapeshellarg($source) . ' '
+        . escapeshellarg($output);
+
+    passthru($command, $status);
+
+    if ($status !== 0) {
+        exit($status);
+    }
 }
