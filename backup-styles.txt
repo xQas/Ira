@@ -1,0 +1,1428 @@
+/* ============================================
+   ZMIENNE GŁÓWNE
+   ============================================ */
+:root {
+  --color-light: #ffffff;
+  --color-dark: #000000;
+  --color-accent: #e63946;
+  --navbar-height: 15svh;
+  --transition-fast: 0.3s;
+  --font-main: "Cactus Classical Serif", serif;
+}
+
+
+/* ============================================
+   RESET I STYLE PODSTAWOWE
+   ============================================ */
+* {
+  font-family: "Cactus Classical Serif", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #ffffff;
+  color: #111111;
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+}
+
+/* ============================================
+   MOBILE: wyłącz scroll-snap + popraw wysokości sekcji
+   (eliminuje „białe paski”/szpary między sekcjami na IP)
+   ============================================ */
+@media (max-width: 768px) {
+  .scroll-container {
+    scroll-snap-type: none;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+
+  section {
+    height: auto;
+    width: 100%;
+    min-height: 0;
+    max-height: none;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  .section {
+    height: auto;
+    width: 100% !important;
+    min-height: 100svh;
+    padding-top: 12svh; /* było 20svh, robiło „pusty pas” na IP */
+    padding-bottom: 6svh;
+  }
+
+  /* IP: przyciski na dole sekcji nie mogą wypadać poza ekran */
+  .section .text-col {
+    justify-content: flex-start !important;
+  }
+
+  .section .text-col > .d-flex {
+    margin-top: 1rem;
+    align-items: center;
+  }
+
+  /* Galeria: modal obrazu fullscreen na IP */
+  #imageModal .modal-body {
+    padding: 0.75rem;
+  }
+
+  #imageModal #modalImage {
+    width: 100%;
+    max-width: 100vw;
+    max-height: 70svh;
+    object-fit: contain;
+    border-radius: 0 !important;
+  }
+
+  /* gallery.php mobile: mniej białej przestrzeni, obrazy na całą szerokość */
+  #noCarousel {
+    height: 3svh !important;
+  }
+
+  .page-courses #courses-hero,
+  #courses-hero {
+    min-height: 100%;
+    height: auto !important;
+    padding-top: 15svh !important;
+  }
+
+  .page-gallery h2 {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: var(--navbar-height);
+    margin: 0;
+    font-size: 5vw;
+    flex: 0 0 var(--navbar-height);
+  }
+
+  .page-gallery #galeria,
+  #galeria {
+    padding-top: 0svh !important;
+    width: 100%;
+  }
+
+  .page-gallery .gallery-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    width: 100%;
+  }
+
+  .page-gallery .gallery-item,
+  .gallery-item {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .page-gallery .gallery-item img,
+  .gallery-item img {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  /* technique.php mobile: galeria jak w gallery.php */
+  .page-technique .technique-gallery {
+    padding-top: 2svh !important;
+  }
+
+  .page-technique .technique-gallery .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 100%;
+  }
+
+  .page-technique .technique-gallery .gallery-item {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .page-technique .technique-gallery .gallery-item img {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  .gallery-item {
+    width: 100%;
+  }
+
+  .gallery-item:hover img {
+    transform: none !important;
+  }
+
+  .gallery-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 !important;
+    background: none;
+    color: white;
+    font-size: 0;/*0.9rem;*/
+  }
+}
+
+
+/* ============================================
+   LAYOUT I KONTENERY
+   ============================================ */
+.scroll-container {
+  height: 100svh;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+}
+
+section {
+  height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#noCarousel {
+  height: 10svh !important;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#galeria {
+  min-height: 100%;
+  height: auto !important;
+  padding-top: 15svh !important;
+}
+
+#courses-hero {
+  min-height: 100%;
+  height: auto !important;
+  padding-top: 15svh !important;
+}
+
+.section {
+  justify-content: center;
+  color: var(--color-dark);
+  padding-bottom: 5svh;
+  padding-top: 20svh;
+  height: 100%;
+  width: 100%;
+}
+
+.section h2 {
+  font-size: 2.5vw;
+}
+
+.section p {
+  font-size: 1.5vw;
+}
+
+.section-title {
+  margin-bottom: 40px;
+  font-size: 30px;
+}
+
+.section-offer {
+  justify-content: center;
+  color: var(--color-dark);
+  padding-bottom: 5svh;
+  padding-top: 20svh;
+  height: 100svh;
+  padding-left: 2%;
+  padding-right: 2%;
+}
+
+.view {
+  padding: 6%;
+  background-color: var(--color-light);
+  position: relative;
+}
+
+.footerView {
+  padding-top: 1svh;
+  height: 7svh;
+  position: static !important;
+  inset: auto !important;
+  align-items: start;
+}
+
+.footerView a,
+.footerView a:hover,
+.footerView a:focus,
+.footerView a:visited,
+.footerView a:active {
+  color: gray !important;
+  text-decoration: none;
+}
+
+#portfolio-container {
+  margin-top: var(--navbar-height);
+}
+
+.black-rectangle {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.b-example-divider {
+  width: 100%;
+  height: 3rem;
+  background-color: rgba(0, 0, 0, .1);
+  border-top: 1px solid rgba(0, 0, 0, .15);
+  border-bottom: 1px solid rgba(0, 0, 0, .15);
+  box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+}
+
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  z-index: 999;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Transparent Navbar (top of page) */
+.navbar-transparent {
+  background-color: transparent;
+  color: var(--color-light);
+}
+
+.navbar-transparent .nav-link,
+.navbar-transparent .navbar-brand {
+  color: var(--color-light);
+}
+
+/* Scrolled Navbar */
+.navbar-scrolled {
+  background-color: transparent;
+  color: var(--color-dark);
+}
+
+.navbar-scrolled .nav-link,
+.navbar-scrolled .navbar-brand {
+  color: var(--color-dark);
+}
+
+/* Navbar Elements */
+.navbar .navbar-brand {
+  font-size: 30px;
+  margin-right: auto;
+  transition: color var(--transition-fast);
+}
+
+.navbar-toggler {
+  margin-left: auto;
+  border: none;
+  color: inherit;
+  background-color: inherit;
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.navbar-collapse,
+.navbar-nav {
+  margin-left: auto;
+}
+
+.navbar-nav .nav-link {
+  font-size: 30px;
+  text-align: right;
+  transition: color var(--transition-fast);
+}
+
+/* Hover states */
+.navbar-transparent .nav-link:hover {
+  color: #999; /* jasna wersja: wyraźniejszy hover */
+}
+
+.navbar-scrolled .nav-link:hover,
+.navbar-scrolled .navbar-brand:hover {
+  color: #4a4a4a; /* ciemna wersja: wyraźny, ciemniejszy szary */
+}
+
+/* Hamburger Menu */
+.hamburger.hamburger-white .hamburger-inner,
+.hamburger.hamburger-white .hamburger-inner::before,
+.hamburger.hamburger-white .hamburger-inner::after {
+  color: var(--color-light);
+  background-color: var(--color-light) !important;
+  border: none;
+  box-shadow: none;
+}
+
+.hamburger.hamburger-black .hamburger-inner,
+.hamburger.hamburger-black .hamburger-inner::before,
+.hamburger.hamburger-black .hamburger-inner::after {
+  color: var(--color-light);
+  background-color: var(--color-dark) !important;
+  border: none;
+  box-shadow: none;
+}
+
+/* Offcanvas Menu */
+.offcanvas-body .nav-link,
+.offcanvas-title {
+  color: var(--color-dark);
+}
+
+.offcanvas-title {
+  font-weight: bold;
+  font-size: 25px;
+}
+
+.offcanvas-body .nav-link {
+  font-size: 20px;
+}
+
+/* Page-specific navbar styling for contact page */
+.page-contact .navbar {
+  background-color: transparent !important;
+  color: var(--color-dark) !important;
+}
+
+.page-contact .navbar .nav-link,
+.page-contact .navbar .navbar-brand {
+  color: var(--color-dark) !important;
+}
+
+.page-contact .hamburger .hamburger-inner,
+.page-contact .hamburger .hamburger-inner::before,
+.page-contact .hamburger .hamburger-inner::after {
+  background-color: var(--color-dark) !important;
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+.logo {
+  max-height: 50px;
+  object-fit: contain;
+}
+
+.logo-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cactus-classical-serif-regular {
+  font-family: "Cactus Classical Serif", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* ============================================
+   KARUZELA
+   ============================================ */
+.carousel-item {
+  position: relative;
+  height: 100svh;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-width: 100vw;
+}
+
+.carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 4em;
+  font-family: var(--font-main);
+  color: var(--color-light);
+  text-align: center;
+}
+
+.carousel-item .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Header carousel - full viewport */
+#header.section,
+.bg-carousel {
+  height: 100svh !important;
+  padding: 0 !important;
+  width: 100vw !important;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  max-width: 100vw;
+}
+
+#header .carousel-item,
+.bg-carousel .carousel-item {
+  height: 100svh;
+}
+
+#header .carousel-item img,
+.bg-carousel .carousel-item img {
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+}
+
+
+/* ============================================
+   KURSY
+   ============================================ */
+#kursy {
+  position: relative;
+  width: 100%;
+  height: 93svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.single-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(50%);
+  justify-content: center;
+  align-items: center;
+}
+
+.single-carousel .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+.single-carousel .carousel-caption {
+  z-index: 2;
+  color: var(--color-light);
+  padding-left: 70vw;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.single-carousel .carousel-caption h2 {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 7vw;
+  font-family: var(--font-main);
+}
+
+.single-carousel .link-kursy {
+  font-size: 1.1em;
+}
+
+.single-carousel .link-kursy:hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+
+/* ============================================
+   GALERIA
+   ============================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+  justify-items: center;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  /*max-width: 320px;*/
+  text-align: center;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item .overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2px;
+  background: none;
+  color: white;
+  font-size: 0.9rem;
+}
+
+
+/* ============================================
+   PORTFOLIO KARTY
+   ============================================ */
+.portfolio-item {
+  margin-bottom: 30px;
+}
+
+.card-img-top {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
+  object-position: center;
+  filter: brightness(50%);
+  transition: transform var(--transition-fast);
+}
+
+.card-img-top:hover {
+  transform: scale(1.05);
+}
+
+.card-img-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.card-title {
+  color: var(--color-light);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.img-view {
+  height: 100%;
+  width: 100%;
+}
+
+/* Offer section specific styles */
+.section-offer .portfolio-item .card {
+  height: auto;
+}
+
+.section-offer .card-img-top {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  max-height: 520px;
+}
+
+.btn-primary {
+  margin-top: 1rem;
+}
+
+
+/* ============================================
+   HORIZONTAL SALE ROW
+   ============================================ */
+.sale-row {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1rem 0.5rem;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.sale-row::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.sale-row .sale-card {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 80%;
+  max-width: 320px;
+  display: flex;
+}
+
+.sale-row .sale-card .card {
+  margin-bottom: 0;
+}
+
+.sale-row .card {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sale-row .card .card-img-top {
+  flex: 0 0 auto;
+}
+
+.sale-row .card-img-top {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* Sale container and controls */
+.sale-container {
+  position: relative;
+}
+
+.sale-control-prev,
+.sale-control-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: transparent;
+  border: none;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sale-control-prev {
+  left: 4px;
+}
+
+.sale-control-next {
+  right: 4px;
+}
+
+.sale-control-prev[disabled],
+.sale-control-next[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Sale control icons */
+.sale-control-prev .carousel-control-prev-icon,
+.sale-control-next .carousel-control-next-icon {
+  background-image: none !important;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #000;
+  line-height: 1;
+}
+
+.sale-control-prev .carousel-control-prev-icon::before {
+  content: '\2039';
+}
+
+.sale-control-next .carousel-control-next-icon::before {
+  content: '\203A';
+}
+
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   TECHNIQUE PAGE
+   ============================================ */
+.page-technique .technique-hero {
+  padding-top: 20svh;
+  padding-bottom: 8svh;
+}
+
+.page-technique .technique-container {
+  max-width: 980px;
+}
+
+.page-technique .technique-lead {
+  max-width: 70ch;
+}
+
+
+/* ============================================
+   FORMULARZ KONTAKTOWY
+   ============================================ */
+.contact-form {
+  font-family: var(--font-main);
+  box-sizing: border-box;
+}
+
+.contact-form .form-label {
+  font-size: 1.2vw;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+
+.contact-form .form-control {
+  border-radius: 0;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.1rem rgba(230, 57, 70, 0.3);
+}
+
+.contact-form textarea {
+  resize: none;
+  max-height: 35svh;
+  min-height: 8svh;
+}
+
+.contact-form .btn {
+  font-size: 1vw;
+  padding: 0.8rem;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form .btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-light);
+}
+
+
+/* ============================================
+   MEDIA QUERIES - DESKTOP (min-width: 768px)
+   ============================================ */
+@media (min-width: 768px) {
+  .section {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .section > .col-md-6,
+  .section > .col-md-5 {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section img.img-view {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  .section .col-md-5 {
+    justify-content: space-between;
+  }
+
+  /* Contact section layout */
+  #kontakt {
+    height: 100svh;
+    padding-top: 15svh;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+  }
+
+  #kontakt > .img-col,
+  #kontakt > .text-col {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    width: 50% !important;
+  }
+
+  #kontakt .img-col,
+  #kontakt .text-col {
+    height: calc(100svh - 15svh);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 2rem;
+  }
+
+  #kontakt .img-col {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  #kontakt .text-col {
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  #kontakt .contact-form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  #kontakt .contact-form .form-body {
+    overflow: hidden;
+    flex: 1 1 auto;
+    padding-right: 0.25rem;
+  }
+
+  #kontakt .contact-form .form-actions {
+    flex: 0 0 auto;
+    margin-top: 1rem;
+  }
+
+  #kontakt .text-col .mx-3 {
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  /* Side-column images */
+  .section .img-col {
+    overflow: hidden;
+  }
+
+  .section .img-col img.img-view,
+  .section img.img-view {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100svh - 25svh);
+    object-fit: cover;
+  }
+
+  /* Contact form desktop tweaks */
+  #kontakt .contact-form .mb-3 {
+    margin-bottom: 0.35rem;
+  }
+
+  #kontakt .contact-form .form-label {
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+  }
+
+  #kontakt .contact-form .form-control {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    font-size: 0.85vw;
+  }
+
+  #kontakt .contact-form textarea.form-control {
+    min-height: 14svh;
+    max-height: 28svh;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  #kontakt .contact-form .form-body {
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 992px) {
+
+  .sale-row .card-img-top {
+    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+    /*max-height: 320px;*/
+    object-fit: cover;
+  }
+
+  .sale-row .card .card-img-overlay {
+    margin-top: auto;
+  }
+
+  .sale-control-prev {
+    left: -48px;
+  }
+
+  .sale-control-next {
+    right: -48px;
+  }
+
+  .sale-control-prev,
+  .sale-control-next {
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform 0.12s ease;
+    transform: translateY(-50%);
+  }
+
+  .sale-control-prev:hover,
+  .sale-control-next:hover {
+    transform: translateY(-50%) scale(1.03);
+  }
+
+  #kontakt .text-col .mx-3 {
+    padding-left: 3rem !important;
+    padding-right: 6rem !important;
+    width: calc(100% - 9rem);
+    max-width: 1000px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+
+  #kontakt .text-col .mx-3 {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    width: calc(100% - 4rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-nav .nav-link {
+    font-size: 25px;
+    text-align: right;
+    transition: color var(--transition-fast);
+  }
+}
+
+
+/* ============================================
+   MEDIA QUERIES - TABLET I MOBILE
+   ============================================ 
+@media (max-width: 991px) {
+  .logo {
+    max-height: 40px;
+  }
+
+  /* Navbar na mobilach: tekst/hamburger zawsze biały na zdjęciach (poza offer) 
+  body:not(.page-offer) .navbar,
+  body:not(.page-offer) .navbar .nav-link,
+  body:not(.page-offer) .navbar .navbar-brand {
+    color: #ffffff !important;
+  }
+
+  body:not(.page-offer) .navbar-transparent .nav-link,
+  body:not(.page-offer) .navbar-transparent .navbar-brand,
+  body:not(.page-offer) .navbar-scrolled .nav-link,
+  body:not(.page-offer) .navbar-scrolled .navbar-brand {
+    color: #ffffff !important;
+  }
+
+  body:not(.page-offer) .hamburger-inner,
+  body:not(.page-offer) .hamburger-inner::before,
+  body:not(.page-offer) .hamburger-inner::after {
+    background-color: #ffffff !important;
+  }
+
+  .sale-control-prev,
+  .sale-control-next {
+    display: none;
+  }
+}*/
+
+@media (max-width: 768px) {
+  /* Dodane z max-width: 991: */
+  .logo {
+    max-height: 40px;
+  }
+
+  /* Navbar na mobilach: tekst/hamburger zawsze biały na zdjęciach (poza offer) */
+  body:not(.page-offer) .navbar,
+  body:not(.page-offer) .navbar .nav-link,
+  body:not(.page-offer) .navbar .navbar-brand {
+    color: #ffffff !important;
+  }
+
+  body:not(.page-offer) .navbar-transparent .nav-link,
+  body:not(.page-offer) .navbar-transparent .navbar-brand,
+  body:not(.page-offer) .navbar-scrolled .nav-link,
+  body:not(.page-offer) .navbar-scrolled .navbar-brand {
+    color: #ffffff !important;
+  }
+
+  body:not(.page-offer) .hamburger-inner,
+  body:not(.page-offer) .hamburger-inner::before,
+  body:not(.page-offer) .hamburger-inner::after {
+    background-color: #ffffff !important;
+  }
+
+  .sale-control-prev,
+  .sale-control-next {
+    display: none;
+  }
+
+  /* koniec dodanego */
+  
+  .logo {
+    max-height: 30px;
+  }
+
+  /* Wyłącz scroll-snap na stronie offer + normalne sekcje bez pustych pasów */
+  .page-offer .scroll-container {
+    scroll-snap-type: none;
+  }
+
+  .page-offer section,
+  .page-offer .section-offer {
+    height: auto !important;
+    min-height: auto !important;
+    /*padding-top: 6svh !important;
+    padding-bottom: 4svh !important;*/
+  }
+
+  .logo-container {
+    position: static;
+    transform: none;
+    margin-left: 5%;
+    margin-right: auto;
+  }
+
+  /* Section adjustments */
+  .section {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    height: auto;
+    min-height: 100svh;
+    width: 100%;
+  }
+
+  .section h2 {
+    font-size: 5vw !important;
+  }
+
+  .section p {
+    font-size: 3vw !important;
+  }
+
+  .section .img-col {
+    display: flex;
+    object-fit: cover;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    aspect-ratio: 1 / 1;
+    /*height: 50svh;
+    width: 100%;*/
+  }
+
+  .section .text-col {
+    display: flex;
+    object-fit: cover;
+    padding: 5%;
+    height: auto;
+    min-height: 50svh;
+  }
+
+  .section .col-md-auto {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+  }
+
+  .section img.img-view {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    object-fit: cover;
+    border-radius: 0 !important;
+  }
+
+  .section .col-lg-5 {
+    padding: 1rem;
+  }
+
+  .section h2 {
+    font-size: 2.5svh;
+  }
+
+  .section p {
+    font-size: clamp(12px, 1.2svh, 14px);
+  }
+
+  /* Offer section mobile – biały pasek = navbar, reszta na kafelki */
+  .section-offer {
+    height: 100svh !important;
+    min-height: 100svh !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-offer h2 {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: var(--navbar-height);
+    margin: 0;
+    font-size: 5vw;
+    flex: 0 0 var(--navbar-height);
+  }
+
+  /* kontener z kafelkami wypełnia resztę wysokości */
+  .section-offer .sale-container,
+  .section-offer > .row {
+    flex: 1 1 auto;
+    margin: 0;
+    min-height: 0;
+  }
+
+  .sale-row {
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+
+  .section-offer .sale-row {
+    height: 100%;
+    padding: 0;
+    align-items: stretch;
+  }
+
+  /* Druga sekcja offer bez dodatkowej "białej przerwy" między kafelkami */
+  .section-offer + .section-offer {
+    padding-top: 0 !important;
+  }
+
+  .section-offer .sale-card,
+  .section-offer .sale-card .card {
+    height: 100%;
+    width: 100%;
+  }
+
+  .section-offer .card-img-top {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none;
+    object-fit: fill;
+  }
+
+  /* Portfolio items mobile */
+  .portfolio-item {
+    width: 100% !important;
+    height: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .portfolio-item .card,
+  .portfolio-item .card-img-top {
+    border-radius: 0 !important;
+  }
+
+  .portfolio-item .card {
+    height: auto;
+    width: 100%;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-item .card-img-top {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    max-height: none;
+  }
+
+  .portfolio-item .card-img-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 1rem;
+    z-index: 2;
+    background: transparent;
+  }
+
+  .portfolio-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+  }
+
+  .portfolio-item .card-title,
+  .portfolio-item .btn {
+    z-index: 3;
+  }
+
+  /* Kursy + stopka na mobile: identyczny moduł na każdej stronie */
+  #kursy {
+    height: 93svh
+  }
+
+  .footerView {
+    padding-top: 1svh;
+    height: 7svh !important;
+    /*padding: 0.75rem 0.5rem calc(0.75rem + env(safe-area-inset-bottom)) 0.5rem !important;*/
+    display: flex;
+    align-items: flex-start;
+    position: relative !important;
+    bottom: auto !important;
+    z-index: auto !important;
+    box-sizing: border-box;
+  }
+
+  .footerView .row {
+    margin: 0;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .footerView .col-3,
+  .footerView .col-6 {
+    display: flex;
+    align-items: flex-start;
+    min-height: 1.4rem;
+  }
+
+  .footerView .col-3 {
+    justify-content: flex-start;
+  }
+
+  .footerView .col-6 {
+    justify-content: center;
+  }
+
+  .footerView .col-6 .footer-copy,
+  .footerView .col-3 a {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Contact section mobile */
+  #kontakt {
+    padding-top: 12svh !important;
+    box-sizing: border-box;
+    height: auto;
+  }
+
+  #kontakt .img-col {
+    display: block !important;
+    width: 100%;
+    padding: 1rem;
+    height: auto !important;
+    visibility: visible !important;
+  }
+
+  #kontakt .text-col {
+    width: 100%;
+    padding: 1rem;
+    height: auto;
+  }
+
+  #kontakt .text-col .mx-3 {
+    box-sizing: border-box;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    width: calc(100% - 2rem);
+    max-width: 900px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #kontakt .contact-form {
+    height: auto;
+  }
+
+  /* Contact form mobile */
+  .contact-form .form-label {
+    font-size: 1rem;
+  }
+
+  .contact-form .form-control,
+  .contact-form .btn {
+    font-size: 1rem;
+    width: 100%;
+  }
+
+  #kontakt p,
+  #kontakt .contact-details a {
+    font-size: 1rem;
+  }
+
+  #kontakt h2 {
+    font-size: 1.75rem;
+  }
+
+  #kontakt .contact-form .mb-3 {
+    margin-bottom: 0.5rem !important;
+  }
+
+  #kontakt .contact-form textarea.form-control,
+  #kontakt .contact-form textarea {
+    min-height: 10svh;
+    max-height: 22svh;
+  }
+}

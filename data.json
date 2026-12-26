@@ -1,0 +1,381 @@
+{
+  "site": {
+    "title": "Iryna Romanów",
+    "logo": {
+      "light": "./logo/Logo_OG_white.png",
+      "dark": "./logo/Logo_OG.png"
+    }
+  },
+  "paintings": [
+    {
+      "id": 1,
+      "title": "Złoty kolczyk",
+      "category": "Obrazy",
+      "technique": "dry-brush na papierze",
+      "dimensions": "Wymiary: 60x70 cm",
+      "description": "Przepiękny obraz wykonany suchym pędzlem na papierze, przedstawiający złoty kolczyk.",
+      "image_url": "/workspaces/Ira/pictures/gold3.JPG"
+    },
+    {
+      "id": 2,
+      "title": "Chłopiec w okularach",
+      "category": "Obrazy",
+      "dimensions": "Wymiary 42x29 cm",
+      "technique": "dry-brush",
+      "description": "Młody chłopiec z okularami, suchy pędzel na papierze",
+      "image_url": "/workspaces/Ira/pictures/glasses.JPG"
+    },
+    {
+      "id": 3,
+      "title": "Portret dziecka",
+      "category": "Obrazy",
+      "technique": "dry-brush",
+      "dimensions": "Wymiary 42x29 cm",
+      "description": "Obraz dziecięcy wykonany techniką wet-brush na papierze",
+      "image_url": "/workspaces/Ira/pictures/child.JPG"
+    },
+    {
+      "id": 4,
+      "title": "Dziecko w kapeluszu",
+      "category": "Obrazy",
+      "technique": "dry-brush na papierze",
+      "dimensions": "Wymiary 42x29 cm",
+      "description": "Portret wykonany techniką dry-brush na papierze",
+      "image_url": "/workspaces/Ira/pictures/hat.JPG"
+    },
+    {
+      "id": 5,
+      "title": "karuzelaGOLD",
+      "category": "karuzela",
+      "dimensions": "rozmiar",
+      "description": "wet-brush on paper",
+      "image_url": "/workspaces/Ira/pictures/karuzelaGOLD.JPG"
+    },
+    {
+      "id": 6,
+      "title": "karuzelaCHILD",
+      "category": "karuzela",
+      "dimensions": "rozmiar",
+      "description": "wet-brush on paper",
+      "image_url": "/workspaces/Ira/pictures/karuzelaCHILD.JPG"
+    },
+    {
+      "id": 7,
+      "title": "karuzelaWOMAN",
+      "category": "karuzela",
+      "dimensions": "rozmiar",
+      "description": "wet-brush on paper",
+      "image_url": "/workspaces/Ira/pictures/karuzelaWOMAN.JPG"
+    },
+    {
+      "id": 8,
+      "title": "Young Boy",
+      "category": "",
+      "technique": "dry-brush na papierze",
+      "description": "Młody chłopczyk przedstawiony suchym pędzlem na papierze.",
+      "image_url": "/workspaces/Ira/pictures/glasses.JPG"
+    },
+    {
+      "id": 9,
+      "title": "Portret Kobiety",
+      "category": "Obrazy",
+      "dimensions": "Wymiary: 42x29 cm",
+      "technique": "dry-brush na papierze",
+      "description": "suchy pędzel / dry brush",
+      "image_url": "/workspaces/Ira/pictures/woman.JPG"
+    },
+    {
+      "id": 10,
+      "title": "Złoty kolczyk",
+      "category": "",
+      "technique": "dry-brush na papierze",
+      "dimensions": "Wymiary: 60x90 cm",
+      "description": "wet-brush on paper",
+      "image_url": "/workspaces/Ira/pictures/gold.JPG"
+    },
+    {
+      "id": 11,
+      "title": "Portret małżeństwa",
+      "category": "Obrazy",
+      "technique": "dry-brush na papierze, ze zdjęcia",
+      "dimensions": "Wymiary: 40x55 cm",
+      "description": "Portret wykonany suchym pędzlem na pomarańczowym papierze.",
+      "image_url": "/workspaces/Ira/pictures/Photo_02e.jpeg"
+    },
+    {
+      "id": 12,
+      "title": "Golden earring",
+      "category": "",
+      "technique": "dry-brush na papierze",
+      "dimensions": "Wymiary: 60x90 cm",
+      "description": "wet-brush on paper",
+      "image_url": "/workspaces/Ira/pictures/gold3.JPG"
+    },
+    {
+      "id": 13,
+      "title": "Girl and sea",
+      "category": "Obrazy",
+      "technique": "olej",
+      "dimensions": "Wymiary: 50x50 cm",
+      "description": "Obraz kobiety siedzącej na tle morza oświetlonego złotymi promieniami słońca",
+      "image_url": "/workspaces/Ira/pictures/Girl_sea.jpg"
+    },
+    {
+      "id": 14,
+      "title": "Detail hair",
+      "category": "",
+      "technique": "dry-brush na papierze",
+      "dimensions": "Wymiary: 60x90 cm",
+      "description": "wet-brush on paper",
+      "image_url": "/workspaces/Ira/pictures/Detal_hair.jpg"
+    },
+    {
+      "id": 15,
+      "title": "Detail hand",
+      "category": "",
+      "technique": "dry-brush na papierze",
+      "dimensions": "Wymiary: 60x90 cm",
+      "description": "wet-brush on paper",
+      "image_url": "/workspaces/Ira/pictures/Detal_hand.jpg"
+    },
+    {
+      "id": 16,
+      "title": "Wyjątkowe miejsce",
+      "category": "",
+      "technique": "Olej na płutnie, ze zdjęcia",
+      "dimensions": "Wymiary: 00x00 cm",
+      "description": "Obraz malowany na zamówienie, ze zdjęcia",
+      "image_url": "/workspaces/Ira/pictures/Photo_01.jpeg"
+    },
+    {
+      "id": 17,
+      "title": "Taras kawiarni w nocy - kopia ",
+      "category": "",
+      "technique": "Olej na płutnie, kopia",
+      "dimensions": "Wymiary: 80x70 cm",
+      "description": "Kopia słynnego tarasu kawiarni w nocy Vincenta Van Gogha",
+      "image_url": "/workspaces/Ira/pictures/VanGogh_01.jpeg"
+    },
+    {
+      "id": 18,
+      "title": "Gwieździsta noc - kopia ",
+      "category": "",
+      "technique": "Olej na płutnie, kopia",
+      "dimensions": "Wymiary: 70x90 cm",
+      "description": "Kopia słynnej Gwieździstej nocy Vincenta Van Gogha",
+      "image_url": "/workspaces/Ira/pictures/VanGogh_02.jpeg"
+    },
+    {
+      "id": 19,
+      "title": "Gwieździsta noc nad Rodanem - kopia ",
+      "category": "",
+      "technique": "Olej na płutnie, kopia",
+      "dimensions": "Wymiary: 70x90 cm",
+      "description": "Kopia słynnej Gwieździstej nocy nad Rodanem Vincenta Van Gogha",
+      "image_url": "/workspaces/Ira/pictures/VanGogh_03.jpeg"
+    },
+    {
+      "id": 20,
+      "title": "Portret syna",
+      "category": "",
+      "technique": "dry-brush na papierze, ze zdjęcia",
+      "dimensions": "Wymiary: 50x50 cm",
+      "description": "Portret syna wykonany suchym pędzlem na papierze",
+      "image_url": "/workspaces/Ira/pictures/Brother_01.jpeg"
+    },
+    {
+      "id": 21,
+      "title": "Portret córki",
+      "category": "",
+      "technique": "dry-brush na papierze, ze zdjęcia",
+      "dimensions": "Wymiary: 50x50 cm",
+      "description": "Portret córki wykonany suchym pędzlem na papierze",
+      "image_url": "/workspaces/Ira/pictures/Sister_01.jpeg"
+    },
+    {
+      "id": 22,
+      "title": "Kobieta w futrze",
+      "category": "",
+      "technique": "Olej na płutnie",
+      "dimensions": "Wymiary: 00x00 cm",
+      "description": "Obraz olejny przedstawiający kobietę w futrze",
+      "image_url": "/workspaces/Ira/pictures/Woman_01.jpeg"
+    },
+    {
+      "id": 23,
+      "title": "Świąteczny Van Gogh",
+      "category": "Obrazy",
+      "technique": "Olej na płutnie",
+      "dimensions": "Wymiary: 80x80 cm",
+      "description": "Obraz olejny inspirowany twórczością Van Gogha.",
+      "image_url": "/workspaces/Ira/pictures/VG_inspo.jpeg"
+    },
+    {
+      "id": 24,
+      "title": "Powiew świerzego powietrza",
+      "category": "Obrazy",
+      "technique": "Olej na płutnie",
+      "dimensions": "Wymiary: XXxXX cm",
+      "description": "Obraz olejny.",
+      "image_url": "/workspaces/Ira/pictures/breeze.jpeg"
+    },
+    {
+      "id": 25,
+      "title": "świątynia z Izraela",
+      "category": "Obrazy",
+      "technique": "Olej na płutnie",
+      "dimensions": "Wymiary: XXxXX cm",
+      "description": "Obraz olejny.",
+      "image_url": "/workspaces/Ira/pictures/izrael.jpeg"
+    },
+    {
+      "id": 26,
+      "title": "Podwórko dzieciństwa",
+      "category": "Obrazy",
+      "technique": "Olej na płutnie, ze zdjęcia",
+      "dimensions": "Wymiary: 60x50 cm",
+      "description": "Obraz olejny.",
+      "image_url": "/workspaces/Ira/pictures/yard.jpeg"
+    },
+    {
+      "id": 27,
+      "title": "Dziewczyna z kolumnami",
+      "category": "Obrazy",
+      "technique": "Olej na płutnie",
+      "dimensions": "Wymiary: 40x40 cm",
+      "description": "Obraz olejny.",
+      "image_url": "/workspaces/Ira/pictures/columns.jpeg"
+    },
+    {
+      "id": 28,
+      "title": "Kobieta poprawiająca kolczyk",
+      "category": "Obrazy",
+      "technique": "Olej na płutnie",
+      "dimensions": "Wymiary: 40x40 cm",
+      "description": "Obraz olejny.",
+      "image_url": "/workspaces/Ira/pictures/wave.jpeg"
+    }
+  ],
+  "courses-gallery": [
+    {
+      "id": 601,
+      "image_url": "/workspaces/Ira/pictures/cl1.jpeg",
+      "description": "Dominika, lat XX"
+    },
+    {
+      "id": 602,
+      "image_url": "/workspaces/Ira/pictures/cl2.jpeg",
+      "description": "Dominika, lat XX"
+    },
+    {
+      "id": 603,
+      "image_url": "/workspaces/Ira/pictures/cl3.jpeg",
+      "description": "Dominika, lat XX"
+    },
+    {
+      "id": 604,
+      "image_url": "/workspaces/Ira/pictures/cl4.jpeg",
+      "description": "Dominika, lat XX"
+    },
+    {
+      "id": 606,
+      "image_url": "/workspaces/Ira/pictures/cl6.jpeg",
+      "description": "Dominika, lat XX"
+    },
+        {
+      "id": 607,
+      "image_url": "/workspaces/Ira/pictures/cl7.jpeg",
+      "description": "Dominika, lat XX"
+    },
+        {
+      "id": 608,
+      "image_url": "/workspaces/Ira/pictures/cl8.jpeg",
+      "description": "Dominika, lat XX"
+    },
+        {
+      "id": 609,
+      "image_url": "/workspaces/Ira/pictures/cl9.jpeg",
+      "description": "Dominika, lat XX"
+    },
+        {
+      "id": 610,
+      "image_url": "/workspaces/Ira/pictures/cl10.jpeg",
+      "description": "Dominika, lat XX"
+    },
+        {
+      "id": 611,
+      "image_url": "/workspaces/Ira/pictures/cl11.jpeg",
+      "description": "Dziewczynka, lat XX"
+    },
+        {
+      "id": 612,
+      "image_url": "/workspaces/Ira/pictures/cl12.jpeg",
+      "description": ""
+    },
+        {
+      "id": 613,
+      "image_url": "/workspaces/Ira/pictures/cl13.jpeg",
+      "description": ""
+    },
+        {
+      "id": 614,
+      "image_url": "/workspaces/Ira/pictures/cl14.jpeg",
+      "description": ""
+    },
+        {
+      "id": 615,
+      "image_url": "/workspaces/Ira/pictures/DavidHead.jpeg",
+      "description": "Dominika, lat 14"
+    },
+        {
+      "id": 616,
+      "image_url": "/workspaces/Ira/pictures/cl15.jpeg",
+      "description": "Przykładowa martwa natura"
+    },
+        {
+      "id": 617,
+      "image_url": "/workspaces/Ira/pictures/cl16.jpeg",
+      "description": ""
+    },
+        {
+      "id": 618,
+      "image_url": "/workspaces/Ira/pictures/cl17.jpeg",
+      "description": "Dominika, lat XX"
+    },
+        {
+      "id": 619,
+      "image_url": "/workspaces/Ira/pictures/cl18.jpeg",
+      "description": ""
+    },
+        {
+      "id": 620,
+      "image_url": "/workspaces/Ira/pictures/cl19.jpeg",
+      "description": "Dominika, lat 14"
+    },
+        {
+      "id": 621,
+      "image_url": "/workspaces/Ira/pictures/cl20.jpeg",
+      "description": ""
+    },
+        {
+      "id": 622,
+      "image_url": "/workspaces/Ira/pictures/cl21.jpeg",
+      "description": "Dominika, lat 14"
+    },
+        {
+      "id": 623,
+      "image_url": "/workspaces/Ira/pictures/cl22.jpeg",
+      "description": ""
+    },
+        {
+      "id": 624,
+      "image_url": "/workspaces/Ira/pictures/cl23.jpeg",
+      "description": "Dominika, lat 14"
+    },
+        {
+      "id": 625,
+      "image_url": "/workspaces/Ira/pictures/cl24.jpeg",
+      "description": "Dominika, lat 14"
+    }
+  ]
+}

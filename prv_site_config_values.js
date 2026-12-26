@@ -1,0 +1,1 @@
+var siteConfig={owner:"1244883",na:"1771425735",c:"47",s:"work-with-alex.prv.pl",adult:"0",script:"0",scriptversion:"0",ssl:"-1",cat:"hobby",sub:"blogi",cs:"4299"}
